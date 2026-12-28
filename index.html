@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#141720" />
+  <title>IvoireShop — Détectez la surchauffe avant qu’elle ne devienne un incendie 🔥</title>
+  <meta name="description" content="Dispositif automatique de protection incendie à câble thermosensible. Livraison gratuite à Yamoussoukro, paiement à la livraison." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23ffffff' stroke='%23f97316' stroke-width='6' stroke-dasharray='110 180'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%2316a34a' stroke-width='6' stroke-dasharray='75 180' stroke-dashoffset='-128'/%3E%3Cpath d='M16 20h6l4 18h18l4-12H25' fill='none' stroke='%23141720' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28' cy='44' r='3' fill='%23f97316'/%3E%3Ccircle cx='42' cy='44' r='3' fill='%23f97316'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF8F4;
+      --bg-header: #F5F7F3;
+      --ink: #141720;
+      --ink-soft: #3A4252;
+      --surface: #FFFFFF;
+      --border-hairline: rgba(20, 23, 32, 0.11);
+      --purple: #7E22CE;
+      --rose: #BE123C;
+      --plum: #8B0D5E;
+      --red: #B91C1C;
+      --red-deep: #991B1B;
+      --wa: #15803D;
+      --wa-deep: #166534;
+      --shadow-btn: 0 8px 20px -6px rgba(20, 23, 32, 0.22), 0 2px 6px -1px rgba(20, 23, 32, 0.08);
+      --shadow-cta-red: 0 10px 24px -8px rgba(185, 28, 28, 0.45), 0 2px 6px -1px rgba(185, 28, 28, 0.18);
+      --shadow-cta-wa: 0 10px 24px -8px rgba(21, 128, 61, 0.40), 0 2px 6px -1px rgba(21, 128, 61, 0.16);
+    }
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-cream);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: rgba(139, 13, 94, 0.14);
+    }
+    button, a, input, textarea, select {
+      touch-action: manipulation;
+    }
+    /* Editorial agency button & palette polish */
+    .btn-agency-red {
+      background: linear-gradient(180deg, #D02626 0%, var(--red) 100%);
+      box-shadow: var(--shadow-cta-red);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.18s ease, box-shadow 0.22s ease, filter 0.18s ease;
+    }
+    .btn-agency-red:hover:not(:disabled) {
+      filter: brightness(1.04);
+      box-shadow: 0 14px 28px -8px rgba(153, 27, 27, 0.52), 0 4px 10px -2px rgba(20, 23, 32, 0.12);
+      transform: translateY(-1px);
+    }
+    .btn-agency-red:active:not(:disabled) {
+      transform: translateY(0) scale(0.99);
+      box-shadow: 0 4px 12px -4px rgba(153, 27, 27, 0.42);
+    }
+    .btn-agency-wa {
+      background: linear-gradient(180deg, #1E944B 0%, var(--wa) 100%);
+      box-shadow: var(--shadow-cta-wa);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.18s ease, box-shadow 0.22s ease, filter 0.18s ease;
+    }
+    .btn-agency-wa:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+    .btn-agency-wa:active {
+      transform: translateY(0) scale(0.99);
+    }
+    .btn-agency-plum {
+      background: linear-gradient(180deg, #A31270 0%, var(--plum) 100%);
+      box-shadow: 0 10px 24px -8px rgba(139, 13, 94, 0.45), 0 2px 6px -1px rgba(20, 23, 32, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.18s ease, box-shadow 0.22s ease, filter 0.18s ease;
+    }
+    .btn-agency-plum:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+    .btn-agency-dark {
+      background: linear-gradient(180deg, #252B3B 0%, var(--ink) 100%);
+      box-shadow: var(--shadow-btn);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.18s ease, box-shadow 0.22s ease, filter 0.18s ease;
+    }
+    .btn-agency-dark:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .btn-agency-ghost {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 1px 2px rgba(20, 23, 32, 0.04);
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .btn-agency-ghost:hover {
+      background: #F4F1EA;
+      border-color: rgba(20, 23, 32, 0.24);
+    }
+    /* High-contrast sunlight readability mode */
+    body.sunlight-mode,
+    @media (prefers-contrast: more) {
+      body {
+        background: #FFFFFF;
+        color: #0B0D12;
+      }
+      header {
+        background: #FFFFFF !important;
+        border-bottom-color: #0B0D12 !important;
+      }
+    }
+    body.sunlight-mode .bg-white,
+    body.sunlight-mode section.bg-\[\#FCFBF8\],
+    body.sunlight-mode footer {
+      background: #FFFFFF !important;
+    }
+    body.sunlight-mode .text-\[\#4B5563\],
+    body.sunlight-mode .text-\[\#6B7280\],
+    body.sunlight-mode .text-\[\#374151\] {
+      color: #1F2937 !important;
+    }
+    .slot-media > svg,
+    .slot-media > img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .faq-item {
+      background: #FFFFFF;
+      border: 1px solid #EAE7E1;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(20, 23, 32, 0.04);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+    .faq-item.open {
+      border-color: var(--plum);
+      box-shadow: 0 6px 20px rgba(139, 13, 94, 0.08);
+    }
+    .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+    .faq-item.open .faq-answer {
+      grid-template-rows: 1fr;
+    }
+    .faq-answer > div {
+      overflow: hidden;
+    }
+    .faq-icon {
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background-color: var(--plum);
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#8B0D5E]/15 selection:text-[#141720]">
+
+  <a href="#mainContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:text-[#141720] focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg">
+    Ignorer et passer au contenu
+  </a>
+
+  <!-- ANNOUNCEMENT BAR + 24H COUNTDOWN -->
+  <div class="bg-[#141720] text-white text-center text-[12px] font-medium py-2 px-4 tracking-wide flex flex-wrap items-center justify-center gap-2">
+    <span data-bind="announcementText">Livraison gratuite aujourd'hui seulement !</span>
+    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 text-[#FDE68A] font-mono text-[11.5px] font-bold">
+      ⏱ <span id="deliveryCountdown">24:00:00</span>
+    </span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-[#F5F7F3]/95 backdrop-blur border-b border-[#E5E8E2]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-14 sm:h-16">
+        <div class="w-24 hidden sm:block"></div>
+        <button type="button" id="brandLogoBtn" class="text-[22px] sm:text-[26px] font-semibold tracking-tight text-[#141720] hover:opacity-80 transition">
+          <span data-bind="brandName">IvoireShop</span>
+        </button>
+        <div class="flex items-center gap-1 sm:gap-2">
+          <button type="button" id="toggleSunlightBtn" aria-label="Mode plein soleil" title="Contraste plein soleil" class="p-2 rounded-full hover:bg-black/5 text-[#141720] transition text-[14px]">
+            ☀️
+          </button>
+          <button type="button" id="openSearchBtn" aria-label="Recherche" class="p-2 rounded-full hover:bg-black/5 text-[#141720] transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          </button>
+          <button type="button" id="openLoginBtn" aria-label="Connexion" class="p-2 rounded-full hover:bg-black/5 text-[#141720] transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+          </button>
+          <button type="button" id="openCartBtn" aria-label="Panier" class="relative p-2 rounded-full hover:bg-black/5 text-[#141720] transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+            <span id="cartBadge" class="hidden absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#141720] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Navigation principale" class="flex items-center justify-center gap-6 sm:gap-8 pb-3 text-[13px] font-medium text-[#3A4252]">
+        <button type="button" data-nav="product" class="nav-link hover:text-[#141720] underline-offset-4 transition">Accueil</button>
+        <button type="button" data-nav="catalog" class="nav-link hover:text-[#141720] underline-offset-4 transition">Nos produits</button>
+        <button type="button" id="openContactBtn" class="hover:text-[#141720] transition">Contactez-nous</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <div id="view-product">
+      <section class="max-w-[1200px] mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+          <!-- LEFT: Media Gallery -->
+          <div class="lg:col-span-7 space-y-4">
+            <button type="button" data-lightbox-idx="0" aria-label="Ouvrir le média 1" class="group relative w-full aspect-square rounded-[12px] overflow-hidden border border-[#E5E3DC] bg-[#E8E5DC] shadow-sm block text-left">
+              <div id="slot-media1" class="slot-media absolute inset-0 w-full h-full"></div>
+              <span class="absolute bottom-3 right-3 bg-white/95 text-[#141720] text-[11px] font-medium px-2.5 py-1 rounded-full shadow-sm">Agrandir</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-4">
+              <button type="button" data-lightbox-idx="1" aria-label="Ouvrir le média 2" class="group relative w-full aspect-square rounded-[12px] overflow-hidden border border-[#E5E3DC] bg-white shadow-sm block text-left">
+                <div id="slot-media2" class="slot-media absolute inset-0 w-full h-full"></div>
+              </button>
+              <button type="button" data-lightbox-idx="2" aria-label="Ouvrir le média 3" class="group relative w-full aspect-square rounded-[12px] overflow-hidden border border-[#E5E3DC] bg-[#ECEAE4] shadow-sm block text-left">
+                <div id="slot-media3" class="slot-media absolute inset-0 w-full h-full"></div>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <button type="button" data-lightbox-idx="3" aria-label="Ouvrir le média 4" class="group relative w-full aspect-square rounded-[12px] overflow-hidden border border-[#E5E3DC] bg-[#3E3A36] shadow-sm block text-left">
+                <div id="slot-media4" class="slot-media absolute inset-0 w-full h-full"></div>
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT: Buy Box & COD Form -->
+          <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-5">
+            <div class="space-y-2.5">
+              <div class="text-[11px] uppercase tracking-[0.14em] font-semibold text-[#4B5563]" data-bind="brandName">IvoireShop</div>
+              <h1 class="text-[28px] sm:text-[36px] font-bold leading-[1.15] text-[#141720]" data-bind="productTitle">
+                Détectez la surchauffe avant qu’elle ne devienne un incendie 🔥
+              </h1>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <span class="text-[16px] text-[#4B5563] line-through" id="regularPriceDisplay">15,000 FCFA</span>
+                <span class="text-[20px] font-bold text-[#141720]" id="salePriceDisplay">10,000 FCFA</span>
+                <span id="stockBadge" class="inline-flex items-center px-3 py-0.5 rounded-full text-[11.5px] font-semibold bg-[#141720] text-white">
+                  Stock limité
+                </span>
+              </div>
+            </div>
+
+            <div id="commande" class="bg-white rounded-[16px] border border-[#EAE7E1] shadow-sm p-5 sm:p-6">
+              <form id="codForm" class="space-y-4">
+                <h2 class="text-center text-[15px] sm:text-[16px] font-bold text-[#141720] leading-snug">
+                  Remplissez le formulaire, nous vous appelons pour confirmer votre commande.
+                </h2>
+                <p class="text-center text-[12px] font-medium text-[#15803D] bg-emerald-50 border border-emerald-200 rounded-lg py-1.5 px-3">
+                  Livraison estimée à <span data-bind="cityName">Yamoussoukro</span> : 24h–48h
+                </p>
+
+                <div id="packSelector" class="grid grid-cols-3 gap-2 sm:gap-2.5 pt-1"></div>
+
+                <div class="border-t border-b border-[#EFECE6] py-3 space-y-1.5 text-[13px]">
+                  <div class="flex items-center justify-between text-[#3A4252]">
+                    <span>Sous-total</span>
+                    <span class="font-semibold text-[#141720]" id="subtotalDisplay">10,000 FCFA</span>
+                  </div>
+                  <div class="flex items-center justify-between text-[#3A4252]">
+                    <span>Livraison</span>
+                    <span class="font-semibold text-[#15803D]">Gratuit</span>
+                  </div>
+                  <div class="flex items-center justify-between pt-1.5 text-[15px] font-bold text-[#141720]">
+                    <span>Total</span>
+                    <span id="totalDisplay">10,000 FCFA</span>
+                  </div>
+                </div>
+
+                <div class="space-y-3">
+                  <div class="grid grid-cols-12 items-center gap-2">
+                    <label for="codName" class="col-span-4 text-[13px] font-bold text-[#141720]">Nom<span class="text-[#B91C1C]">*</span></label>
+                    <div class="col-span-8 flex items-stretch border border-[#D1D5DB] rounded-[8px] overflow-hidden focus-within:border-[#141720]">
+                      <input id="codName" type="text" required placeholder="Ex : KONAN" class="w-full h-10 px-3 text-[13px] outline-none bg-white" />
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-12 items-center gap-2">
+                    <label for="codPhone" class="col-span-4 text-[13px] font-bold text-[#141720]">Numéro<span class="text-[#B91C1C]">*</span></label>
+                    <div class="col-span-8 flex items-stretch border border-[#D1D5DB] rounded-[8px] overflow-hidden focus-within:border-[#141720]">
+                      <input id="codPhone" type="tel" required placeholder="Ex : 0102355265" class="w-full h-10 px-3 text-[13px] outline-none bg-white" />
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-12 items-center gap-2">
+                    <label for="codDistrict" class="col-span-4 text-[13px] font-bold text-[#141720]">Quartier<span class="text-[#B91C1C]">*</span></label>
+                    <div class="col-span-8 flex items-stretch border border-[#D1D5DB] rounded-[8px] overflow-hidden focus-within:border-[#141720]">
+                      <input id="codDistrict" type="text" required placeholder="Ex : Assabou" class="w-full h-10 px-3 text-[13px] outline-none bg-white" />
+                    </div>
+                  </div>
+                </div>
+
+                <p id="codError" class="hidden text-[12px] text-[#B91C1C] bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+
+                <button id="buyNowBtn" type="submit" class="btn-agency-red w-full h-12 rounded-[10px] text-white font-bold text-[14px] tracking-wide flex items-center justify-center gap-2">
+                  <span id="buyNowLabel">ACHETER MAINTENANT - 10,000 FCFA</span>
+                </button>
+
+                <button id="orderWaBtn" type="button" class="btn-agency-wa w-full h-11 rounded-[10px] text-white font-semibold text-[13px] flex items-center justify-center gap-2">
+                  <span>Commander sur WhatsApp (<span data-bind="waFormatted">+225 01 02 35 52 65</span>)</span>
+                </button>
+
+                <div id="oosOutlineBox" class="hidden w-full h-11 rounded-[10px] border border-[#B91C1C]/60 text-[#B91C1C] text-[13px] font-semibold flex items-center justify-center bg-white">
+                  Rupture de stock
+                </div>
+              </form>
+            </div>
+
+            <div class="space-y-2.5 pt-2">
+              <p class="text-[17px] sm:text-[18px] font-bold text-[#141720] leading-snug">
+                Dispositif automatique à installer près d’un tableau électrique, groupe électrogène ou équipement sensible.
+              </p>
+              <ul class="space-y-1.5 text-[14px] text-[#374151] list-disc pl-5">
+                <li>Vous ne payez qu’à la réception</li>
+                <li>🚚 Livraison partout à <span data-bind="cityName">Yamoussoukro</span> (24h–48h)</li>
+                <li>💵 Paiement à la livraison</li>
+                <li>🔒 Commande sécurisée</li>
+                <li>Commande confirmée par téléphone</li>
+              </ul>
+            </div>
+
+            <!-- 1:1 VIDEO LOOP BLOCK -->
+            <div id="simSection" class="bg-white rounded-[16px] border border-[#EAE7E1] shadow-sm p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#8B0D5E]/10 text-[#8B0D5E] text-[10px] font-bold uppercase tracking-wider">Simulation</span>
+                  <h3 class="text-[14px] font-bold text-[#141720] truncate">Aperçu du dispositif en action</h3>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button id="videoReplayBtn" type="button" class="btn-agency-red px-3 h-9 rounded-[9px] text-white text-[12px] font-bold">↻ Revoir</button>
+                  <button id="videoTogglePlayBtn" type="button" class="btn-agency-ghost px-3 h-9 rounded-[9px] text-[12px] font-semibold">Pause</button>
+                </div>
+              </div>
+              <div class="relative w-full aspect-square rounded-[12px] overflow-hidden border border-[#E5E3DC] bg-[#1F2430]">
+                <video id="demoVideoPlayer" class="w-full h-full object-cover block" autoplay loop muted playsinline webkit-playsinline controls preload="auto" poster="media1.jpeg">
+                  <source src="demo.mp4" type="video/mp4" />
+                  <source src="./demo.mp4" type="video/mp4" />
+                </video>
+                <div id="demoVideoFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-5 text-center text-white bg-gradient-to-br from-[#141720] via-[#272C3D] to-[#11131A]">
+                  <p class="text-[13.5px] font-bold">Vidéo 1:1 indisponible</p>
+                  <p class="text-[11.5px] text-white/75 mt-1 max-w-[260px]">Vérifiez que le fichier <code>demo.mp4</code> est bien présent à côté de <code>index.html</code> sur GitHub.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: HERO BANNER + WALL PANEL -->
+      <section class="bg-white border-y border-[#EFECE6] py-14 sm:py-20">
+        <div class="max-w-[1160px] mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+          <div class="space-y-5">
+            <h2 class="text-[26px] sm:text-[34px] font-bold leading-[1.18] text-[#141720]">
+              🔥 PROTÉGEZ VOTRE MAISON AVANT QU'IL NE SOIT TROP TARD
+            </h2>
+            <p class="text-[15px] text-[#3A4252] leading-relaxed">
+              Un dispositif automatique conçu pour détecter rapidement une température anormale et déclencher une action d'extinction.
+            </p>
+            <a href="#commande" class="btn-agency-red inline-flex items-center justify-center gap-2 px-7 h-12 rounded-[10px] text-white font-bold text-[13.5px] tracking-wide">
+              🛒 JE PROTÈGE MA MAISON
+            </a>
+            <ul class="space-y-2 pt-2 text-[14px] text-[#374151]">
+              <li class="flex items-center gap-2.5"><span class="text-[#8B0D5E] font-bold">✓</span> Livraison à <span data-bind="cityName">Yamoussoukro</span></li>
+              <li class="flex items-center gap-2.5"><span class="text-[#8B0D5E] font-bold">✓</span> Paiement à la livraison</li>
+              <li class="flex items-center gap-2.5"><span class="text-[#8B0D5E] font-bold">✓</span> <span id="heroStockLine">Stock limité</span></li>
+            </ul>
+          </div>
+          <div class="flex justify-center">
+            <div class="relative w-full max-w-[460px] aspect-square rounded-[14px] overflow-hidden shadow-md border border-[#EAE8E1] bg-[#EAE7E0]">
+              <div id="slot-wallPanel" class="slot-media absolute inset-0 w-full h-full" style="transform: rotate(90deg); transition: transform 0.35s ease;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: HOW IT WORKS -->
+      <section class="bg-[#FAF8F4] py-14 sm:py-20">
+        <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+          <div class="text-center max-w-[720px] mx-auto mb-12 space-y-3">
+            <h2 class="text-[26px] sm:text-[32px] font-bold text-[#141720]">Comment fonctionne le câble thermosensible ?</h2>
+            <p class="text-[14.5px] text-[#3A4252] leading-relaxed">
+              Le câble thermosensible surveille la température autour de la zone protégée. Lorsque la température atteint le seuil prévu, le dispositif déclenche automatiquement son agent d’extinction.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-7">
+            <div class="flex flex-col items-center text-center rounded-[16px] p-3">
+              <div class="w-14 h-14 rounded-full bg-[#B91C1C] text-white font-bold text-[18px] flex items-center justify-center mb-6 shadow-sm">01</div>
+              <div class="relative w-full aspect-square rounded-[12px] overflow-hidden shadow-sm border border-[#F0EFEA] bg-[#F3F4F6] mb-5">
+                <div id="slot-step1" class="slot-media absolute inset-0 w-full h-full"></div>
+              </div>
+              <h3 class="text-[16px] font-bold text-[#141720] uppercase tracking-wide mb-1.5">INSTALLER</h3>
+              <p class="text-[13px] text-[#3A4252]">Installer près de la zone à protéger.</p>
+            </div>
+            <div class="flex flex-col items-center text-center rounded-[16px] p-3">
+              <div class="w-14 h-14 rounded-full bg-[#B91C1C] text-white font-bold text-[18px] flex items-center justify-center mb-6 shadow-sm">02</div>
+              <div class="relative w-full aspect-square rounded-[12px] overflow-hidden shadow-sm border border-[#F0EFEA] bg-[#F3F4F6] mb-5">
+                <div id="slot-step2" class="slot-media absolute inset-0 w-full h-full"></div>
+              </div>
+              <h3 class="text-[16px] font-bold text-[#141720] uppercase tracking-wide mb-1.5">DÉTECTER</h3>
+              <p class="text-[13px] text-[#3A4252]">Détecter une forte montée en température.</p>
+            </div>
+            <div class="flex flex-col items-center text-center rounded-[16px] p-3">
+              <div class="w-14 h-14 rounded-full bg-[#B91C1C] text-white font-bold text-[18px] flex items-center justify-center mb-6 shadow-sm">03</div>
+              <div class="relative w-full aspect-square rounded-[12px] overflow-hidden shadow-sm border border-[#F0EFEA] bg-[#F3F4F6] mb-5">
+                <div id="slot-step3" class="slot-media absolute inset-0 w-full h-full"></div>
+              </div>
+              <h3 class="text-[16px] font-bold text-[#141720] uppercase tracking-wide mb-1.5">DÉCLENCHER</h3>
+              <p class="text-[13px] text-[#3A4252]">Déclencher automatiquement l’extinction.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: COMPARISON -->
+      <section class="bg-white py-14 sm:py-16 border-t border-[#EFECE6]">
+        <div class="max-w-[1100px] mx-auto px-4 sm:px-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="rounded-[14px] border border-[#EF4444] bg-white p-8 text-center space-y-4">
+              <h3 class="text-[16px] font-extrabold text-[#141720] uppercase tracking-wide">SANS PRÉVENTION</h3>
+              <div class="space-y-3 text-[14px] text-[#374151]">
+                <div><div class="text-[28px] mb-1">⚡</div>Installation électrique</div>
+                <div class="text-[#8B0D5E] font-bold">↓</div>
+                <div><div class="text-[28px] mb-1">🌡️</div>Surchauffe</div>
+                <div class="text-[#8B0D5E] font-bold">↓</div>
+                <div><div class="text-[28px] mb-1">⚠️</div><span class="font-semibold text-[#B91C1C]">Risque</span></div>
+              </div>
+            </div>
+            <div class="rounded-[14px] border border-[#22C55E] bg-white p-8 text-center space-y-4">
+              <h3 class="text-[16px] font-extrabold text-[#141720] uppercase tracking-wide">AVEC LE DISPOSITIF</h3>
+              <div class="space-y-3 text-[14px] text-[#374151]">
+                <div><div class="text-[28px] mb-1">⚡</div>Installation électrique</div>
+                <div class="text-[#8B0D5E] font-bold">↓</div>
+                <div><div class="text-[28px] mb-1">🌡️</div>Détection de température</div>
+                <div class="text-[#8B0D5E] font-bold">↓</div>
+                <div><div class="text-[28px] mb-1">🔥</div><span class="font-semibold text-[#15803D]">Déclenchement automatique</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: FAMILY BANNER -->
+      <section class="bg-white border-t border-[#EFECE6]">
+        <div class="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 items-center">
+          <div class="relative w-full aspect-[4/3] md:aspect-[5/4] overflow-hidden bg-[#EAE5DC]">
+            <div id="slot-family" class="slot-media absolute inset-0 w-full h-full"></div>
+          </div>
+          <div class="p-8 sm:p-14 lg:p-20 space-y-5 max-w-[560px]">
+            <p class="text-[16px] sm:text-[18px] text-[#374151] leading-relaxed">Vous ne pensez pas à protéger votre maison tous les jours.</p>
+            <p class="text-[16px] sm:text-[18px] font-medium text-[#141720] leading-relaxed">Et c'est justement pour ça que la prévention compte.</p>
+            <p class="text-[16px] sm:text-[18px] text-[#3A4252] leading-relaxed">Un petit dispositif aujourd'hui peut vous apporter davantage de tranquillité demain.</p>
+            <div class="pt-2">
+              <a href="#commande" class="btn-agency-red inline-flex items-center justify-center gap-2 px-7 h-12 rounded-[10px] text-white font-bold text-[13.5px] tracking-wide">
+                🛒 JE VEUX LE MIEN
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: REVIEWS -->
+      <section id="avis" class="bg-[#FAF8F4] border-t border-[#EFECE6] py-14 sm:py-20">
+        <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+          <div class="text-center mb-10 space-y-2">
+            <h2 class="text-[26px] sm:text-[32px] font-bold text-[#141720]">Premiers retours clients en cours de collecte</h2>
+            <div class="flex items-center justify-center gap-2">
+              <div id="avgStarsDisplay" class="flex items-center gap-0.5 text-[#F59E0B]"></div>
+              <span id="avgRatingText" class="text-[13px] font-semibold text-[#3A4252]">5.0 / 5 (4 avis)</span>
+            </div>
+          </div>
+          <div id="reviewsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12"></div>
+          <div class="bg-white rounded-[16px] border border-[#EAE7E1] shadow-sm p-6 sm:p-10 max-w-[920px] mx-auto">
+            <div class="text-center space-y-1.5 mb-6">
+              <h3 class="text-[20px] sm:text-[22px] font-bold text-[#141720]">⭐ Vous avez reçu votre produit ?</h3>
+              <p class="text-[13.5px] text-[#4B5563]">Partagez votre expérience</p>
+            </div>
+            <form id="reviewForm" class="space-y-5">
+              <div class="flex flex-col items-center gap-2">
+                <div id="starPicker" role="radiogroup" aria-label="Choisir une note de 1 à 5 étoiles" class="flex items-center justify-center gap-1.5">
+                  <button type="button" data-star="1" aria-label="1 étoile" class="star-btn w-11 h-11 rounded-full flex items-center justify-center text-[#D1D5DB] hover:scale-110 transition-transform"><svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.31l-5.8 3.05 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg></button>
+                  <button type="button" data-star="2" aria-label="2 étoiles" class="star-btn w-11 h-11 rounded-full flex items-center justify-center text-[#D1D5DB] hover:scale-110 transition-transform"><svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.31l-5.8 3.05 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg></button>
+                  <button type="button" data-star="3" aria-label="3 étoiles" class="star-btn w-11 h-11 rounded-full flex items-center justify-center text-[#D1D5DB] hover:scale-110 transition-transform"><svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.31l-5.8 3.05 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg></button>
+                  <button type="button" data-star="4" aria-label="4 étoiles" class="star-btn w-11 h-11 rounded-full flex items-center justify-center text-[#D1D5DB] hover:scale-110 transition-transform"><svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.31l-5.8 3.05 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg></button>
+                  <button type="button" data-star="5" aria-label="5 étoiles" class="star-btn w-11 h-11 rounded-full flex items-center justify-center text-[#D1D5DB] hover:scale-110 transition-transform"><svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.31l-5.8 3.05 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg></button>
+                </div>
+                <span id="starRatingLabel" class="text-[12.5px] font-semibold text-[#4B5563]">Cliquez sur une étoile pour noter</span>
+              </div>
+              <div>
+                <label for="revName" class="block text-[13px] font-semibold text-[#141720] mb-1.5">Votre nom ou initiales</label>
+                <input id="revName" type="text" required placeholder="Ex: K. Konan" class="w-full h-11 px-3.5 rounded-[10px] border border-[#D1D5DB] text-[13.5px] outline-none focus:border-[#8B0D5E]" />
+              </div>
+              <div>
+                <label for="revText" class="block text-[13px] font-semibold text-[#141720] mb-1.5">Votre avis</label>
+                <textarea id="revText" rows="4" required placeholder="Partagez votre expérience avec ce produit..." class="w-full p-3.5 rounded-[10px] border border-[#D1D5DB] text-[13.5px] outline-none focus:border-[#8B0D5E] resize-y"></textarea>
+              </div>
+              <p id="revError" class="hidden text-[12px] text-[#B91C1C] bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+              <button type="submit" class="btn-agency-plum w-full h-12 rounded-[11px] text-white font-bold text-[14px] tracking-wide">
+                Publier mon avis
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: FAQ -->
+      <section class="bg-white border-t border-[#EFECE6] py-14 sm:py-20">
+        <div class="max-w-[820px] mx-auto px-4 sm:px-6">
+          <div class="text-center space-y-2.5 mb-10">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-[0.14em] text-[#8B0D5E] bg-[#8B0D5E]/10 px-3 py-1 rounded-full">Aide &amp; Informations</span>
+            <h2 class="text-[26px] sm:text-[32px] font-bold text-[#141720]">Questions fréquentes</h2>
+          </div>
+          <div id="faqList" class="space-y-3.5"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CATALOG VIEW -->
+    <div id="view-catalog" class="hidden">
+      <section class="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-14 min-h-[65vh]">
+        <h1 class="text-[32px] sm:text-[40px] font-bold text-[#141720] mb-8">Produits</h1>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#EAE7E1] text-[13px] text-[#3A4252]">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="font-medium text-[#141720]">Filtre :</span>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="chkInStock" class="rounded accent-[#141720]" /><span>Stock limité</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="chkOutStock" class="rounded accent-[#141720]" /><span>Rupture de stock</span></label>
+            <input type="number" id="inpMaxPrice" placeholder="Prix max FCFA" class="w-32 h-8 px-2.5 rounded-lg border border-[#D1D5DB] text-[12px] outline-none" />
+          </div>
+          <div class="flex items-center gap-4">
+            <select id="sortSelect" class="bg-transparent font-medium text-[#141720] outline-none cursor-pointer">
+              <option value="alpha-asc">Alphabétique, A–Z</option>
+              <option value="alpha-desc">Alphabétique, Z–A</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+            </select>
+            <span id="catalogCount" class="text-[#4B5563] font-medium">1 produit</span>
+          </div>
+        </div>
+        <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bg-[#FAF8F4] border-t border-[#EAE7E1] py-8 px-4 text-center text-[12.5px] text-[#4B5563]">
+    <div class="max-w-[1200px] mx-auto flex flex-wrap items-center justify-center gap-3">
+      <span>© 2026, <strong class="text-[#141720]" data-bind="brandName">IvoireShop</strong></span>
+      <span>•</span>
+      <button type="button" id="openPrivacyBtn" class="underline hover:text-[#141720]">Politique de confidentialité</button>
+      <span>•</span>
+      <button type="button" id="openErrorDemoBtn" class="underline hover:text-[#141720]">Tester page 404</button>
+    </div>
+  </footer>
+
+  <!-- FLOATING BUTTONS -->
+  <button id="openCustomizerBtn" type="button" class="hidden btn-agency-dark fixed bottom-4 left-4 z-40 px-4 h-10 rounded-full text-white text-[12px] font-semibold flex items-center gap-2">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v2m0 14v2M4.2 4.2l1.4 1.4m12.8 12.8l1.4 1.4M3 12h2m14 0h2M4.2 19.8l1.4-1.4m12.8-12.8l1.4-1.4"/><circle cx="12" cy="12" r="3"/></svg>
+    <span>Personnaliser</span>
+  </button>
+
+  <button id="openAiBtn" type="button" aria-label="Ouvrir l'assistant IA" class="btn-agency-plum fixed bottom-4 right-4 z-40 px-4 h-12 rounded-full text-white text-[13px] font-bold flex items-center gap-2">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
+    <span>Assistant IA</span>
+  </button>
+
+  <!-- AI DRAWER -->
+  <div id="aiDrawer" class="hidden fixed bottom-20 right-4 z-50 w-[calc(100vw-2rem)] max-w-[380px] h-[500px] max-h-[75vh] bg-white rounded-[16px] shadow-2xl border border-[#EAE7E1] flex flex-col overflow-hidden">
+    <div class="bg-[#8B0D5E] text-white px-4 py-3 flex items-center justify-between">
+      <div>
+        <div class="font-bold text-[14px]">Assistant IvoireShop</div>
+        <div class="text-[11px] text-white/85">Répond instantanément 24h/24</div>
+      </div>
+      <button id="closeAiBtn" type="button" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center text-lg">✕</button>
+    </div>
+    <div id="aiMessages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 bg-[#FAF8F4] text-[12.5px]"></div>
+    <div id="aiQuickReplies" class="px-2.5 py-2 border-t border-[#EAE7E1] bg-white flex flex-wrap gap-1.5">
+      <button type="button" data-ai-q="Quels sont les prix et packs ?" class="px-2.5 py-1 rounded-full bg-[#FAF8F4] hover:bg-[#8B0D5E]/10 border border-[#EAE7E1] text-[11px] font-medium text-[#141720] transition">💰 Prix &amp; packs</button>
+      <button type="button" data-ai-q="Comment fonctionne la livraison et le paiement ?" class="px-2.5 py-1 rounded-full bg-[#FAF8F4] hover:bg-[#8B0D5E]/10 border border-[#EAE7E1] text-[11px] font-medium text-[#141720] transition">🚚 Livraison &amp; paiement</button>
+      <button type="button" data-ai-q="Comment fonctionne le câble thermosensible ?" class="px-2.5 py-1 rounded-full bg-[#FAF8F4] hover:bg-[#8B0D5E]/10 border border-[#EAE7E1] text-[11px] font-medium text-[#141720] transition">🔥 Comment ça marche ?</button>
+      <button type="button" data-ai-q="Où installer le dispositif ?" class="px-2.5 py-1 rounded-full bg-[#FAF8F4] hover:bg-[#8B0D5E]/10 border border-[#EAE7E1] text-[11px] font-medium text-[#141720] transition">🛠️ Installation</button>
+      <button type="button" data-ai-q="Que disent les clients ?" class="px-2.5 py-1 rounded-full bg-[#FAF8F4] hover:bg-[#8B0D5E]/10 border border-[#EAE7E1] text-[11px] font-medium text-[#141720] transition">⭐ Avis clients</button>
+      <button type="button" data-ai-q="Comment commander ?" class="px-2.5 py-1 rounded-full bg-[#FAF8F4] hover:bg-[#8B0D5E]/10 border border-[#EAE7E1] text-[11px] font-medium text-[#141720] transition">🛒 Commander</button>
+    </div>
+    <form id="aiForm" class="p-2.5 border-t border-[#EAE7E1] bg-white flex items-center gap-2">
+      <input id="aiInput" type="text" placeholder="Posez votre question..." class="flex-1 h-10 px-3 rounded-lg border border-[#D1D5DB] text-[12.5px] outline-none" />
+      <button type="submit" class="btn-agency-plum px-3.5 h-10 rounded-lg text-white text-[12.5px] font-bold">Envoyer</button>
+    </form>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div id="cartDrawer" class="hidden fixed inset-0 z-50 bg-black/45 flex justify-end">
+    <div class="bg-white w-full max-w-[380px] h-full flex flex-col shadow-2xl">
+      <div class="px-5 py-4 border-b border-[#EAE7E1] flex items-center justify-between">
+        <h3 class="font-bold text-[16px] text-[#141720]">Votre panier</h3>
+        <button id="closeCartBtn" type="button" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-lg">✕</button>
+      </div>
+      <div id="cartBody" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+      <div class="p-5 border-t border-[#EAE7E1] space-y-2">
+        <button id="cartAddSelectedBtn" type="button" class="btn-agency-ghost w-full h-10 rounded-[10px] font-semibold text-[12.5px]">Ajouter le pack sélectionné</button>
+        <button id="cartGoCheckoutBtn" type="button" class="btn-agency-red w-full h-11 rounded-[10px] text-white font-bold text-[13px]">Finaliser la commande</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
+    <button id="lbCloseBtn" type="button" aria-label="Fermer" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 text-white text-xl flex items-center justify-center">✕</button>
+    <button id="lbPrevBtn" type="button" aria-label="Précédent" class="absolute left-3 sm:left-6 w-10 h-10 rounded-full bg-white/15 text-white text-2xl flex items-center justify-center">‹</button>
+    <div class="relative w-full max-w-[680px] aspect-square rounded-[14px] overflow-hidden bg-white shadow-2xl">
+      <div id="lbContent" class="slot-media absolute inset-0 w-full h-full"></div>
+    </div>
+    <button id="lbNextBtn" type="button" aria-label="Suivant" class="absolute right-3 sm:right-6 w-10 h-10 rounded-full bg-white/15 text-white text-2xl flex items-center justify-center">›</button>
+    <div id="lbCaption" class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/90 text-[12.5px] font-medium"></div>
+  </div>
+
+  <!-- ORDER MODAL -->
+  <div id="orderModal" class="hidden fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4">
+    <div class="bg-white rounded-[16px] max-w-[460px] w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between">
+        <h3 class="text-[18px] font-bold text-[#141720]">✅ Commande enregistrée !</h3>
+        <button id="closeOrderModalBtn" type="button" class="text-gray-400 hover:text-gray-700 text-lg">✕</button>
+      </div>
+      <div id="orderSummaryText" class="text-[12.5px] text-[#374151] bg-[#FAF8F4] border border-[#EAE7E1] rounded-xl p-3.5 whitespace-pre-line"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <a id="orderWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-agency-wa h-11 rounded-[10px] text-white font-bold text-[12.5px] flex items-center justify-center">Envoyer sur WhatsApp</a>
+        <button id="copyOrderBtn" type="button" class="btn-agency-ghost h-11 rounded-[10px] font-semibold text-[12.5px]">Copier le message</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ERROR 404 MODAL -->
+  <div id="errorModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-[18px] max-w-[440px] w-full p-7 shadow-2xl text-center space-y-4 border border-[#EAE7E1]">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-red-50 text-[#B91C1C] font-extrabold text-[18px]">404</div>
+      <h3 class="text-[20px] font-bold text-[#141720]">Page ou lien introuvable</h3>
+      <p class="text-[13px] text-[#4B5563] leading-relaxed">Le lien demandé n’est plus disponible. Revenez à la boutique ou contactez notre équipe sur WhatsApp.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+        <button id="errorHomeBtn" type="button" class="btn-agency-dark h-11 rounded-[10px] text-white font-semibold text-[13px]">Retour à l’accueil</button>
+        <a id="errorWaLink" href="https://wa.me/2250102355265" target="_blank" rel="noopener noreferrer" class="btn-agency-wa h-11 rounded-[10px] text-white font-semibold text-[13px] flex items-center justify-center">WhatsApp direct</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH / LOGIN / CONTACT / PRIVACY MODALS -->
+  <div id="searchModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-start justify-center pt-20 p-4">
+    <div class="bg-white rounded-[16px] max-w-[500px] w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between"><h3 class="font-bold text-[15px]">Rechercher</h3><button id="closeSearchBtn" type="button" class="text-lg">✕</button></div>
+      <input id="searchInput" type="text" placeholder="Ex : incendie, câble..." class="w-full h-11 px-3.5 rounded-lg border border-[#D1D5DB] text-[13.5px] outline-none" />
+      <div id="searchResults" class="text-[13px] text-[#4B5563]"></div>
+    </div>
+  </div>
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div class="bg-white rounded-[16px] max-w-[400px] w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between"><h3 class="font-bold text-[17px]">Connexion</h3><button id="closeLoginBtn" type="button" class="text-lg">✕</button></div>
+      <form id="loginForm" class="space-y-3">
+        <input type="email" required placeholder="Adresse e-mail" class="w-full h-11 px-3 rounded-lg border border-[#D1D5DB] text-[13px] outline-none" />
+        <input type="password" required placeholder="Mot de passe" class="w-full h-11 px-3 rounded-lg border border-[#D1D5DB] text-[13px] outline-none" />
+        <button type="submit" class="btn-agency-dark w-full h-11 rounded-[10px] text-white font-semibold text-[13px]">Se connecter</button>
+      </form>
+    </div>
+  </div>
+  <div id="contactModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div class="bg-white rounded-[16px] max-w-[440px] w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between"><h3 class="font-bold text-[17px]">Contactez-nous</h3><button id="closeContactBtn" type="button" class="text-lg">✕</button></div>
+      <p class="text-[12.5px] text-[#3A4252]">WhatsApp : <strong data-bind="waFormatted">+225 01 02 35 52 65</strong></p>
+      <form id="contactForm" class="space-y-3">
+        <input type="text" required placeholder="Votre nom" class="w-full h-10 px-3 rounded-lg border border-[#D1D5DB] text-[13px] outline-none" />
+        <input type="tel" required placeholder="Votre téléphone" class="w-full h-10 px-3 rounded-lg border border-[#D1D5DB] text-[13px] outline-none" />
+        <textarea rows="3" required placeholder="Votre message..." class="w-full p-3 rounded-lg border border-[#D1D5DB] text-[13px] outline-none"></textarea>
+        <button type="submit" class="btn-agency-wa w-full h-11 rounded-[10px] text-white font-bold text-[13px]">Envoyer le message</button>
+      </form>
+    </div>
+  </div>
+  <div id="privacyModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div class="bg-white rounded-[16px] max-w-[520px] w-full p-6 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between"><h3 class="font-bold text-[17px]">Politique de confidentialité</h3><button id="closePrivacyBtn" type="button" class="text-lg">✕</button></div>
+      <p class="text-[13px] text-[#3A4252] leading-relaxed">Vos coordonnées servent uniquement à confirmer et livrer votre commande à <span data-bind="cityName">Yamoussoukro</span>.</p>
+    </div>
+  </div>
+
+  <!-- CUSTOMIZER DRAWER -->
+  <div id="customizerDrawer" class="hidden fixed inset-0 z-50 bg-black/45 flex justify-start">
+    <div class="bg-white w-full max-w-[360px] h-full flex flex-col shadow-2xl">
+      <div class="px-5 py-4 border-b border-[#E5E7EB] flex items-center justify-between">
+        <h3 class="font-bold text-[15px] text-[#141720]">Personnaliser la boutique</h3>
+        <button id="closeCustomizerBtn" type="button" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-lg">✕</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-5 space-y-4 text-[12px]">
+        <div class="flex items-center justify-between p-3 rounded-lg bg-[#FAF8F4] border border-[#E5E7EB]">
+          <div>
+            <div class="font-bold text-[#141720]">Statut « Rupture de stock »</div>
+            <div class="text-[10.5px] text-[#4B5563]">Désactivé = Stock limité</div>
+          </div>
+          <input id="cfgSoldOut" type="checkbox" class="w-5 h-5 accent-[#B91C1C] cursor-pointer" />
+        </div>
+        <div>
+          <label class="block font-bold text-[#141720] mb-1">Nom de la boutique</label>
+          <input id="cfgBrand" type="text" class="w-full h-9 px-3 rounded-lg border border-[#D1D5DB] outline-none" />
+        </div>
+        <div>
+          <label class="block font-bold text-[#141720] mb-1">Ville de livraison</label>
+          <input id="cfgCity" type="text" class="w-full h-9 px-3 rounded-lg border border-[#D1D5DB] outline-none" />
+        </div>
+        <div>
+          <label class="block font-bold text-[#141720] mb-1">Numéro WhatsApp (avec 225)</label>
+          <input id="cfgWhatsapp" type="text" class="w-full h-9 px-3 rounded-lg border border-[#D1D5DB] outline-none">
+        </div>
+        <div class="pt-3 border-t border-[#E5E7EB]">
+          <div class="flex items-center justify-between mb-2">
+            <div class="font-bold text-[#141720]">📊 Tracker de visites</div>
+            <button id="resetVisitsBtn" type="button" class="text-[10.5px] font-semibold text-[#B91C1C] hover:underline">Réinitialiser</button>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-2 rounded-lg bg-[#FAF8F4] border border-[#E5E7EB]">
+              <div id="statTotalVisits" class="text-[16px] font-extrabold text-[#141720]">0</div>
+              <div class="text-[9.5px] text-[#4B5563]">Total</div>
+            </div>
+            <div class="p-2 rounded-lg bg-[#FAF8F4] border border-[#E5E7EB]">
+              <div id="statTodayVisits" class="text-[16px] font-extrabold text-[#8B0D5E]">0</div>
+              <div class="text-[9.5px] text-[#4B5563]">Aujourd’hui</div>
+            </div>
+            <div class="p-2 rounded-lg bg-[#FAF8F4] border border-[#E5E7EB]">
+              <div id="statUniqueVisits" class="text-[16px] font-extrabold text-[#15803D]">0</div>
+              <div class="text-[9.5px] text-[#4B5563]">Uniques</div>
+            </div>
+          </div>
+          <p id="statLastVisit" class="text-[10px] text-[#4B5563] mt-1.5">Dernière visite : —</p>
+        </div>
+        <div class="pt-3 border-t border-[#E5E7EB]">
+          <label for="cfgAiExtraInfo" class="block font-bold text-[#141720] mb-1">Informations pour l’Assistant IA (Base de connaissances)</label>
+          <textarea id="cfgAiExtraInfo" rows="8" placeholder="Ajoutez ici toutes les informations que l'IA doit connaître : prix, promos, livraison, garantie, installation, FAQ..." class="w-full min-h-[180px] p-3 rounded-lg border border-[#D1D5DB] text-[11.5px] leading-relaxed outline-none focus:border-[#8B0D5E] resize-y"></textarea>
+          <p class="text-[10px] text-[#4B5563] mt-1">Ce grand bloc est enregistré automatiquement, inclus dans l’export GitHub et utilisé par l’Assistant IA pour répondre aux clients.</p>
+        </div>
+        <div class="pt-3 border-t border-[#E5E7EB]">
+          <div class="font-bold text-[#141720] mb-1.5">Rotation — Tableau mural blanc</div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-rot="0" class="rot-btn h-8 rounded-lg border border-[#D1D5DB] bg-white text-[#141720] font-semibold">0°</button>
+            <button type="button" data-rot="90" class="rot-btn h-8 rounded-lg border border-[#141720] bg-[#141720] text-white font-semibold">90°</button>
+            <button type="button" data-rot="180" class="rot-btn h-8 rounded-lg border border-[#D1D5DB] bg-white text-[#141720] font-semibold">180°</button>
+            <button type="button" data-rot="270" class="rot-btn h-8 rounded-lg border border-[#D1D5DB] bg-white text-[#141720] font-semibold">270°</button>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-[#E5E7EB]">
+          <label for="cfgDemoVideoUrl" class="block font-bold text-[#141720] mb-1">Vidéo démonstration 1:1 (URL MP4/WebM)</label>
+          <input id="cfgDemoVideoUrl" type="url" placeholder="https://.../demonstration-1x1.mp4" class="w-full h-9 px-3 rounded-lg border border-[#D1D5DB] text-[11.5px] outline-none" />
+          <div class="mt-2 flex items-center gap-2">
+            <label class="btn-agency-dark flex-1 h-9 px-3 rounded-lg text-white text-[11px] font-semibold flex items-center justify-center cursor-pointer">
+              <span>Importer une vidéo locale</span>
+              <input id="cfgDemoVideoFile" type="file" accept="video/mp4,video/webm,video/quicktime,video/*" class="hidden" />
+            </label>
+            <button id="removeDemoVideoBtn" type="button" class="px-3 h-9 rounded-lg border border-red-200 text-[#B91C1C] hover:bg-red-50 text-[11px] font-semibold">Retirer</button>
+          </div>
+          <p id="videoStorageStatus" class="text-[10.5px] text-[#4B5563] mt-1">Reprises automatiques en boucle + bouton Revoir.</p>
+        </div>
+        <div class="pt-3 border-t border-[#E5E7EB]">
+          <div class="font-bold text-[#141720] mb-1">Remplacer les 9 visuels</div>
+          <div id="imgStorageStatus" class="hidden text-[11px] rounded-lg px-3 py-2 border mb-2"></div>
+          <div id="imageSlotInputs" class="space-y-2"></div>
+          <button id="resetAllImgsBtn" type="button" class="btn-agency-ghost mt-3 w-full h-9 rounded-lg text-[11.5px] font-semibold">Réinitialiser les illustrations SVG</button>
+          <div class="mt-4 pt-3 border-t border-[#E5E7EB] space-y-2">
+            <button id="exportSingleHtmlBtn" type="button" class="btn-agency-plum w-full h-10 rounded-lg text-white font-bold text-[11.5px]">Exporter index.html prêt pour GitHub</button>
+            <button id="finalizeCustomizerBtn" type="button" class="btn-agency-dark w-full h-10 rounded-lg text-white font-semibold text-[11.5px]">Terminer &amp; masquer pour les clients</button>
+            <p class="text-[10px] text-[#4B5563] leading-relaxed">L’export intègre vos réglages et images directement dans le code du fichier téléchargé. Pour rouvrir le studio : ajoutez <code>?admin=1</code> à l’URL ou appuyez sur <code>Ctrl+Alt+P</code>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] bg-[#141720] text-white text-[12.5px] font-medium px-4 py-2.5 rounded-full shadow-xl max-w-[90vw] text-center"></div>
+
+  <script>
+    const STORAGE_KEY_CFG = "ivoireshop_cfg_v3";
+    const STORAGE_KEY_IMGS = "ivoireshop_imgs_v3";
+    const STORAGE_KEY_REVIEWS = "ivoireshop_reviews_v3";
+    const STORAGE_KEY_STUDIO_LOCKED = "ivoireshop_studio_locked_v1";
+    const STORAGE_KEY_COUNTDOWN = "ivoireshop_24h_end_v1";
+    const STORAGE_KEY_VISITS = "ivoireshop_visits_v1";
+    const STORAGE_KEY_VISITOR_ID = "ivoireshop_visitor_id_v1";
+    const VIDEO_IDB_KEY = "demoVideoBlob";
+    const IDB_NAME = "ivoireshop_media_db_v1";
+    const IDB_STORE = "images";
+
+    const DEFAULT_CFG = {
+      brandName: "IvoireShop",
+      announcementText: "Livraison gratuite aujourd'hui seulement !",
+      productTitle: "Détectez la surchauffe avant qu’elle ne devienne un incendie 🔥",
+      regularPrice: 15000,
+      salePrice: 10000,
+      cityName: "Yamoussoukro",
+      whatsapp: "2250102355265",
+      soldOut: false,
+      wallPanelRotation: 90,
+      demoVideoUrl: "",
+      aiExtraInfo: `Produit : Dispositif automatique de protection incendie à câble thermosensible.
+Prix promo : 10 000 FCFA (au lieu de 15 000 FCFA).
+Packs disponibles :
+• 1 unité : 10 000 FCFA (Save 0%)
+• 2 unités : 18 000 FCFA au lieu de 20 000 FCFA (Save 10% - Populaire)
+• 3 unités : 25 500 FCFA au lieu de 30 000 FCFA (Save 15%)
+Livraison : Gratuite partout à Yamoussoukro (24h–48h).
+Paiement : À la livraison (vous ne payez qu'à la réception). Commande confirmée par téléphone.
+Fonctionnement : Le câble thermosensible surveille la température et déclenche automatiquement l'agent d'extinction en cas de surchauffe.
+Installation : Compact et discret, près d'un tableau électrique, compteur, groupe électrogène ou équipement sensible. Ne remplace pas un extincteur classique.
+Avis clients : 5.0/5 (K. Konan, L. Kouassi, A. Yao, M. N'Guessan).`,
+      packs: [
+        { id: 1, label: "1", save: "Save 0%", price: 10000, compare: 0, popular: false },
+        { id: 2, label: "2", save: "Save 10%", price: 18000, compare: 20000, popular: true },
+        { id: 3, label: "3 Units", save: "Save 15%", price: 25500, compare: 30000, popular: true }
+      ]
+    };
+
+    const IMAGE_SLOTS = [
+      { key: "media1", label: "Média 1 (Principal)" },
+      { key: "media2", label: "Média 2 (Guide 4 étapes)" },
+      { key: "media3", label: "Média 3 (Collage 2×2)" },
+      { key: "media4", label: "Média 4 (Coffret carré)" },
+      { key: "wallPanel", label: "Tableau mural blanc (Sec. 4)" },
+      { key: "step1", label: "Étape 01 — Installer" },
+      { key: "step2", label: "Étape 02 — Détecter" },
+      { key: "step3", label: "Étape 03 — Déclencher" },
+      { key: "family", label: "Bannière Famille (Sec. 7)" }
+    ];
+
+    const STATIC_IMAGE_FILES = {
+      media1: "media1.jpeg",
+      media2: "media2.png",
+      media3: "media3.png",
+      media4: "media4.jpg",
+      wallPanel: "wallpanel.jpeg",
+      step1: "step1.jpeg",
+      step2: "step2.jpeg",
+      step3: "media1.jpeg",
+      family: "family.jpeg"
+    };
+
+    const DEFAULT_REVIEWS = [
+      { name: "K. Konan", rating: 5, text: "Petit et discret. Je l'ai installé près de mon compteur, ça ne prend presque pas de place." },
+      { name: "L. Kouassi", rating: 5, text: "J'ai surtout aimé le fait que ça fonctionne automatiquement. Ça me rassure beaucoup." },
+      { name: "A. Yao", rating: 5, text: "Le produit est comme sur la vidéo, livraison rapide et vendeur sérieux." },
+      { name: "M. N'Guessan", rating: 5, text: "Franchement intéressant pour la sécurité de la maison. Je recommande." }
+    ];
+
+    const FAQ_ITEMS = [
+      {
+        q: "Où installer le dispositif ?",
+        a: "Il est destiné à être installé à proximité des équipements électriques concernés (tableau électrique, compteur, groupe électrogène ou équipement sensible), selon les recommandations du fabricant."
+      },
+      {
+        q: "Est-ce qu'il fonctionne automatiquement ?",
+        a: "Oui. Le dispositif est conçu pour se déclencher automatiquement lorsque son système de détection atteint son seuil d'activation."
+      },
+      {
+        q: "Est-ce qu'il prend beaucoup de place ?",
+        a: "Non. Son format compact permet une installation discrète à l'intérieur ou près d'un coffret électrique."
+      },
+      {
+        q: "Est-ce que je peux l'installer moi-même ?",
+        a: "L'installation doit être réalisée conformément aux recommandations du fabricant et, lorsqu'une intervention sur l'installation électrique est nécessaire, par une personne qualifiée."
+      },
+      {
+        q: "Est-ce un remplacement d'un extincteur ?",
+        a: "Non. Il s'agit d'un dispositif de protection supplémentaire et non d'un remplacement universel des équipements de sécurité incendie."
+      }
+    ];
+
+    const SVG_ARTWORKS = {
+      media1: `<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="600" fill="#DCD5C9"/><rect x="75" y="45" width="450" height="510" rx="8" fill="#524C44"/><rect x="235" y="140" width="150" height="105" rx="10" fill="#DC2626"/><circle cx="395" cy="360" r="34" fill="#F97316"/></svg>`,
+      media2: `<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="600" fill="#FFFFFF"/><rect x="18" y="18" width="564" height="70" rx="8" fill="#0B4AA2"/></svg>`,
+      media3: `<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="600" fill="#EAE6DC"/><rect x="20" y="20" width="270" height="270" rx="12" fill="#DC2626"/><rect x="310" y="20" width="270" height="270" rx="12" fill="#0284C7"/><rect x="20" y="310" width="270" height="270" rx="12" fill="#D97706"/><rect x="310" y="310" width="270" height="270" rx="12" fill="#16A34A"/></svg>`,
+      media4: `<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="600" fill="#B6AFA5"/><rect x="55" y="55" width="490" height="490" rx="10" fill="#3B3732"/><rect x="320" y="145" width="135" height="90" rx="10" fill="#DC2626"/></svg>`,
+      wallPanel: `<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="600" fill="#EAE6DF"/><rect x="135" y="55" width="330" height="490" rx="16" fill="#F8F7F4"/><rect x="325" y="210" width="98" height="135" rx="10" fill="#DC2626"/></svg>`,
+      step1: `<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="600" fill="#E9E9EC"/><rect x="210" y="270" width="200" height="175" rx="16" fill="#DC2626"/></svg>`,
+      step2: `<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="600" fill="#7D7A74"/><rect x="200" y="255" width="200" height="175" rx="16" fill="#DC2626"/></svg>`,
+      step3: `<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="600" fill="#D8D2C8"/><ellipse cx="300" cy="300" rx="140" ry="90" fill="#FFFFFF"/></svg>`,
+      family: `<svg viewBox="0 0 800 640" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="640" fill="#E6DFD5"/><rect x="465" y="95" width="250" height="440" rx="16" fill="#F8F7F4"/></svg>`
+    };
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {}
+    }
+
+    function loadCfg() {
+      const saved = loadJson(STORAGE_KEY_CFG, null);
+      if (!saved || typeof saved !== "object") return { ...DEFAULT_CFG };
+      const packs = Array.isArray(saved.packs) && saved.packs.length === 3 ? saved.packs : DEFAULT_CFG.packs;
+      return { ...DEFAULT_CFG, ...saved, packs };
+    }
+
+    let cfg = loadCfg();
+    let customImages = loadJson(STORAGE_KEY_IMGS, {}) || {};
+    let reviews = loadJson(STORAGE_KEY_REVIEWS, DEFAULT_REVIEWS);
+    if (!Array.isArray(reviews) || reviews.length === 0) reviews = [...DEFAULT_REVIEWS];
+
+    let selectedPackId = cfg.packs[0].id;
+    let selectedStar = 0;
+    let hasOrdered = false;
+    let cartItems = [];
+    let lastOrderMessage = "";
+    let activeLightboxIdx = 0;
+    let localVideoObjectUrl = "";
+
+    function escHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function fmtCFA(amount) {
+      const num = Number(amount) || 0;
+      const formatted = Math.round(num).toLocaleString("en-US", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      });
+      return `${formatted} FCFA`;
+    }
+
+    function cleanWa(val) {
+      return String(val || "").replace(/\D/g, "") || "2250102355265";
+    }
+
+    function fmtWa(val) {
+      const d = cleanWa(val);
+      if (d.startsWith("225") && d.length === 13) {
+        return `+225 ${d.slice(3, 5)} ${d.slice(5, 7)} ${d.slice(7, 9)} ${d.slice(9, 11)} ${d.slice(11, 13)}`;
+      }
+      return `+${d}`;
+    }
+
+    function buildWaUrl(message) {
+      return `https://wa.me/${cleanWa(cfg.whatsapp)}?text=${encodeURIComponent(message)}`;
+    }
+
+    function getPack(id) {
+      return cfg.packs.find((p) => p.id === id) || cfg.packs[0];
+    }
+
+    function toggle(id, show) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("hidden", !show);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    function isValidImg(val) {
+      return typeof val === "string" && val.length > 20 && (
+        val.startsWith("data:image/") ||
+        val.startsWith("https://") ||
+        val.startsWith("http://") ||
+        val.startsWith("blob:")
+      );
+    }
+
+    function openMediaDb() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) {
+          reject(new Error("IndexedDB non disponible"));
+          return;
+        }
+        try {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error || new Error("Erreur IndexedDB"));
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function idbSet(key, val) {
+      const db = await openMediaDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(val, key);
+        tx.oncomplete = () => { db.close(); resolve(true); };
+        tx.onerror = () => { db.close(); reject(tx.error); };
+      });
+    }
+
+    async function idbGetAll() {
+      const db = await openMediaDb();
+      return new Promise((resolve, reject) => {
+        const out = {};
+        const tx = db.transaction(IDB_STORE, "readonly");
+        const req = tx.objectStore(IDB_STORE).openCursor();
+        req.onsuccess = (e) => {
+          const cursor = e.target.result;
+          if (cursor) {
+            out[cursor.key] = cursor.value;
+            cursor.continue();
+          }
+        };
+        tx.oncomplete = () => { db.close(); resolve(out); };
+        tx.onerror = () => { db.close(); reject(tx.error); };
+      });
+    }
+    function tryNextStaticSrc(img) {
+      const key = img.dataset.fallbackKey;
+      const exactFile = STATIC_IMAGE_FILES[key];
+      if (!exactFile) {
+        img.onerror = null;
+        if (img.parentElement) img.parentElement.innerHTML = SVG_ARTWORKS[key] || "";
+        return;
+      }
+      const candidates = ["./" + exactFile, "/" + exactFile, exactFile + "?v=2"];
+      const tried = Number(img.dataset.triedIdx || 0);
+      if (tried < candidates.length) {
+        img.dataset.triedIdx = String(tried + 1);
+        img.src = candidates[tried];
+      } else {
+        img.onerror = null;
+        if (img.parentElement) img.parentElement.innerHTML = SVG_ARTWORKS[key] || "";
+      }
+    }
+
+    function getSlotHtml(key) {
+      const src = customImages[key];
+      if (isValidImg(src)) {
+        return `<img src="${src.replace(/"/g, "&quot;")}" alt="${escHtml(key)}" onerror="this.onerror=null;this.src='${STATIC_IMAGE_FILES[key] || ""}'" style="width:100%;height:100%;object-fit:cover;display:block;" />`;
+      }
+      const staticPath = STATIC_IMAGE_FILES[key];
+      if (staticPath) {
+        return `<img src="${staticPath}" alt="${escHtml(key)}" data-fallback-key="${escHtml(key)}" onerror="tryNextStaticSrc(this)" loading="eager" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />`;
+      }
+      return SVG_ARTWORKS[key] || "";
+    }
+
+    function applyBindings() {
+      document.title = `${cfg.brandName} — ${cfg.productTitle.replace(/\s*🔥$/, "")} 🔥`;
+      document.querySelectorAll("[data-bind]").forEach((el) => {
+        const key = el.dataset.bind;
+        if (key === "waFormatted") el.textContent = fmtWa(cfg.whatsapp);
+        else if (cfg[key] !== undefined) el.textContent = cfg[key];
+      });
+      const regEl = document.getElementById("regularPriceDisplay");
+      const saleEl = document.getElementById("salePriceDisplay");
+      if (regEl) regEl.textContent = fmtCFA(cfg.regularPrice, false);
+      if (saleEl) saleEl.textContent = fmtCFA(cfg.salePrice, false);
+      const errWa = document.getElementById("errorWaLink");
+      if (errWa) errWa.href = `https://wa.me/${cleanWa(cfg.whatsapp)}`;
+    }
+
+    function applyWallPanelRotation() {
+      const rot = Number(cfg.wallPanelRotation) || 0;
+      const el = document.getElementById("slot-wallPanel");
+      if (el) el.style.transform = `rotate(${rot}deg)`;
+      document.querySelectorAll(".rot-btn").forEach((b) => {
+        const active = Number(b.dataset.rot) === rot;
+        b.className = active ? "rot-btn h-8 rounded-lg border border-[#141720] bg-[#141720] text-white font-semibold" : "rot-btn h-8 rounded-lg border border-[#D1D5DB] bg-white text-[#141720] font-semibold";
+      });
+    }
+
+    function renderAllVisuals() {
+      IMAGE_SLOTS.forEach((s) => {
+        const el = document.getElementById(`slot-${s.key}`);
+        if (el) el.innerHTML = getSlotHtml(s.key);
+      });
+      applyWallPanelRotation();
+    }
+
+    function renderPacksAndState() {
+      const sel = document.getElementById("packSelector");
+      const pk = getPack(selectedPackId);
+      sel.innerHTML = cfg.packs.map((p) => {
+        const active = p.id === selectedPackId;
+        return `<button type="button" data-pack-id="${p.id}" class="relative rounded-[10px] border p-2.5 text-center transition ${active ? "border-[#7E22CE] ring-1 ring-[#7E22CE] bg-[#FAF5FF]" : "border-[#D1D5DB] bg-white"}">
+          <div class="text-[14px] font-extrabold text-[#141720]">${escHtml(p.label)}</div>
+          <div class="text-[10.5px] font-semibold text-[#15803D]">${escHtml(p.save)}</div>
+          <div class="text-[11.5px] font-bold text-[#141720] mt-0.5">${fmtCFA(p.price, true)}</div>
+          ${p.popular ? `<span class="mt-1.5 inline-block px-2 py-0.5 rounded-full bg-[#BE123C] text-white text-[9.5px] font-bold">Most popular</span>` : ""}
+        </button>`;
+      }).join("");
+      sel.querySelectorAll("[data-pack-id]").forEach((b) => b.addEventListener("click", () => { selectedPackId = Number(b.dataset.packId); renderPacksAndState(); }));
+
+      document.getElementById("subtotalDisplay").textContent = fmtCFA(pk.price, true);
+      document.getElementById("totalDisplay").textContent = fmtCFA(pk.price, true);
+      const label = cfg.soldOut ? "Rupture de stock" : "Stock limité";
+      document.getElementById("stockBadge").textContent = label;
+      document.getElementById("heroStockLine").textContent = label;
+      const buyBtn = document.getElementById("buyNowBtn");
+      buyBtn.disabled = !!cfg.soldOut;
+      buyBtn.className = cfg.soldOut
+        ? "w-full h-12 rounded-[10px] bg-[#6B7280] text-white font-bold text-[14px] flex items-center justify-center gap-2 cursor-not-allowed"
+        : "btn-agency-red w-full h-12 rounded-[10px] text-white font-bold text-[14px] flex items-center justify-center gap-2";
+      document.getElementById("buyNowLabel").textContent = `ACHETER MAINTENANT - ${fmtCFA(pk.price, true)}`;
+      document.getElementById("oosOutlineBox").classList.toggle("hidden", !cfg.soldOut);
+    }
+
+    function renderReviews() {
+      const sum = reviews.reduce((a, r) => a + (Number(r.rating) || 5), 0);
+      const avg = (sum / reviews.length).toFixed(1);
+      document.getElementById("avgStarsDisplay").innerHTML = "★★★★★".split("").map((c, i) => `<span class="${i < Math.round(sum / reviews.length) ? "text-[#F59E0B]" : "text-[#D1D5DB]"} text-[18px]">${c}</span>`).join("");
+      document.getElementById("avgRatingText").textContent = `${avg} / 5 (${reviews.length} avis)`;
+      document.getElementById("reviewsGrid").innerHTML = reviews.map((r) => `
+        <article class="bg-white rounded-[14px] border border-[#EAE7E1] p-5 shadow-sm space-y-2">
+          <div class="flex items-center justify-between"><strong class="text-[13.5px]">${escHtml(r.name)}</strong><span class="text-[#F59E0B] text-[13px]">${"★".repeat(r.rating || 5)}</span></div>
+          <p class="text-[12.5px] text-[#3A4252]">${escHtml(r.text)}</p>
+        </article>`).join("");
+    }
+
+    function updateStarPicker(hoverVal) {
+      const active = hoverVal || selectedStar;
+      document.querySelectorAll("#starPicker .star-btn").forEach((b) => {
+        const v = Number(b.dataset.star);
+        b.classList.toggle("text-[#F59E0B]", v <= active);
+        b.classList.toggle("text-[#D1D5DB]", v > active);
+      });
+      document.getElementById("starRatingLabel").textContent = active ? `${active}/5 étoiles` : "Cliquez sur une étoile pour noter";
+    }
+
+    function renderFaq() {
+      const list = document.getElementById("faqList");
+      list.innerHTML = FAQ_ITEMS.map((item, i) => `
+        <div class="faq-item ${i === 0 ? "open" : ""}">
+          <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4">
+            <span class="text-[14.5px] font-semibold text-[#141720]">${escHtml(item.q)}</span>
+            <span class="faq-icon w-7 h-7 rounded-full bg-[#F3F1EA] flex items-center justify-center font-bold">+</span>
+          </button>
+          <div class="faq-answer"><div><div class="px-5 pb-4 pt-1 border-t border-[#F3F1EA] text-[13.5px] text-[#3A4252]">${escHtml(item.a)}</div></div></div>
+        </div>`).join("");
+      list.querySelectorAll(".faq-trigger").forEach((b) => b.addEventListener("click", () => b.closest(".faq-item").classList.toggle("open")));
+    }
+
+    function renderCatalog() {
+      const inStock = document.getElementById("chkInStock").checked;
+      const outStock = document.getElementById("chkOutStock").checked;
+      const maxP = Number(document.getElementById("inpMaxPrice").value) || null;
+      const sort = document.getElementById("sortSelect").value;
+      const items = [{ title: cfg.productTitle, price: Number(cfg.salePrice) || 10000, regularPrice: Number(cfg.regularPrice) || 15000, available: !cfg.soldOut }]
+        .filter((it) => (!inStock || it.available) && (!outStock || !it.available) && (!maxP || it.price <= maxP));
+      if (sort === "alpha-desc") items.sort((a, b) => b.title.localeCompare(a.title));
+      if (sort === "price-asc") items.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") items.sort((a, b) => b.price - a.price);
+      document.getElementById("catalogCount").textContent = `${items.length} produit${items.length > 1 ? "s" : ""}`;
+      document.getElementById("catalogGrid").innerHTML = items.map((it) => `
+        <button type="button" data-go-product class="text-left bg-[#F3F1EA] rounded-[14px] overflow-hidden border border-[#EAE7E1]">
+          <div class="relative aspect-square">${getSlotHtml("media1")}<span class="absolute bottom-3 left-3 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#141720] text-white">${it.available ? "Stock limité" : "Rupture de stock"}</span></div>
+          <div class="p-4 space-y-1"><div class="text-[14px] font-bold">${escHtml(it.title)}</div><div class="text-[13px] font-bold">${fmtCFA(it.price, false)}</div></div>
+        </button>`).join("");
+      document.querySelectorAll("[data-go-product]").forEach((b) => b.addEventListener("click", () => switchView("product")));
+    }
+
+    function renderCart() {
+      const count = cartItems.reduce((a, i) => a + (i.qty || 1), 0);
+      const badge = document.getElementById("cartBadge");
+      badge.textContent = String(count);
+      badge.classList.toggle("hidden", count === 0);
+      const body = document.getElementById("cartBody");
+      if (!hasOrdered && !cartItems.length) {
+        body.innerHTML = `<div class="text-center py-12 space-y-2"><div class="text-[32px]">🛒</div><p class="font-semibold text-[14px]">Votre panier est vide</p></div>`;
+        return;
+      }
+      const pk = cartItems[0] || getPack(selectedPackId);
+      body.innerHTML = `<div class="flex gap-3 items-center bg-[#FAF8F4] p-3.5 rounded-xl border border-[#EAE7E1]"><div class="w-16 h-16 rounded-lg overflow-hidden">${getSlotHtml("media1")}</div><div><div class="font-bold text-[13px]">Pack ${escHtml(pk.label)}</div><div class="text-[13px] font-bold">${fmtCFA(pk.price, true)}</div></div></div>`;
+    }
+
+    function buildImageUploadInputs() {
+      const wrap = document.getElementById("imageSlotInputs");
+      wrap.innerHTML = IMAGE_SLOTS.map((s) => `
+        <div class="p-2 rounded-lg border border-[#E5E7EB] bg-[#FAF8F4] flex items-center justify-between gap-2">
+          <span class="font-semibold truncate">${escHtml(s.label)}</span>
+          <label class="px-2.5 h-7 rounded-md bg-[#141720] text-white text-[10.5px] font-semibold flex items-center cursor-pointer">
+            <span>Importer</span>
+            <input type="file" accept="image/*" data-slot-upload="${s.key}" class="hidden" />
+          </label>
+        </div>`).join("");
+      wrap.querySelectorAll("[data-slot-upload]").forEach((inp) => {
+        inp.addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          const key = inp.dataset.slotUpload;
+          if (!file || !key) return;
+          const reader = new FileReader();
+          reader.onload = async () => {
+            customImages[key] = reader.result;
+            renderAllVisuals(); renderCatalog(); renderCart();
+            try { await idbSet(key, reader.result); } catch (err) { saveJson(STORAGE_KEY_IMGS, customImages); }
+            showToast("Visuel mis à jour.");
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+    }
+
+    function openLightbox(idx) {
+      const keys = ["media1", "media2", "media3", "media4"];
+      activeLightboxIdx = (idx + keys.length) % keys.length;
+      document.getElementById("lbContent").innerHTML = getSlotHtml(keys[activeLightboxIdx]);
+      document.getElementById("lbCaption").textContent = `Média ${activeLightboxIdx + 1} / ${keys.length}`;
+      toggle("lightboxModal", true);
+    }
+
+    function switchView(view) {
+      document.getElementById("view-product").classList.toggle("hidden", view !== "product");
+      document.getElementById("view-catalog").classList.toggle("hidden", view !== "catalog");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function applyDemoVideo() {
+      const video = document.getElementById("demoVideoPlayer");
+      const fallback = document.getElementById("demoVideoFallback");
+      if (!video || !fallback) return;
+      const customSrc = localVideoObjectUrl || (cfg.demoVideoUrl && cfg.demoVideoUrl.trim());
+      fallback.classList.add("hidden");
+      video.classList.remove("hidden");
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
+      video.preload = "auto";
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      if (customSrc && customSrc !== "./demo.mp4" && customSrc !== "demo.mp4") {
+        if (video.getAttribute("src") !== customSrc) {
+          video.src = customSrc;
+          video.load();
+        }
+      }
+      if (!video.dataset.loopWired) {
+        video.dataset.loopWired = "1";
+        video.addEventListener("ended", () => {
+          video.currentTime = 0;
+          video.play().catch(() => {});
+        });
+        video.addEventListener("stalled", () => {
+          if (!video.paused) video.play().catch(() => {});
+        });
+      }
+      const p = video.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          // Si le navigateur bloque l'autoplay, les contrôles restent utilisables
+        });
+      }
+      video.onerror = () => {
+        if (!video.dataset.triedAbs) {
+          video.dataset.triedAbs = "1";
+          video.src = "/demo.mp4";
+          video.load();
+          video.play().catch(() => {});
+          return;
+        }
+        video.classList.add("hidden");
+        fallback.classList.remove("hidden");
+      };
+    }
+
+    function isStudioUnlockedByQuery() {
+      try { const p = new URLSearchParams(window.location.search); return p.get("admin") === "1" || window.location.hash === "#studio"; } catch (e) { return false; }
+    }
+    function setStudioLocked(locked) {
+      try {
+        if (locked) localStorage.removeItem(STORAGE_KEY_STUDIO_LOCKED);
+        else localStorage.setItem(STORAGE_KEY_STUDIO_LOCKED, "UNLOCKED");
+      } catch (e) {}
+      applyStudioVisibility();
+    }
+    function applyStudioVisibility() {
+      const btn = document.getElementById("openCustomizerBtn");
+      if (!btn) return;
+      let unlockedLocal = false;
+      try { unlockedLocal = localStorage.getItem(STORAGE_KEY_STUDIO_LOCKED) === "UNLOCKED"; } catch (e) {}
+      const show = unlockedLocal || isStudioUnlockedByQuery();
+      btn.classList.toggle("hidden", !show);
+      if (!show) toggle("customizerDrawer", false);
+    }
+
+    function init24hCountdown() {
+      const el = document.getElementById("deliveryCountdown");
+      if (!el) return;
+      let endMs = 0;
+      try { endMs = Number(localStorage.getItem(STORAGE_KEY_COUNTDOWN)) || 0; } catch (e) {}
+      if (!endMs || endMs <= Date.now()) {
+        endMs = Date.now() + 24 * 60 * 60 * 1000;
+        try { localStorage.setItem(STORAGE_KEY_COUNTDOWN, String(endMs)); } catch (e) {}
+      }
+      const tick = () => {
+        const diff = Math.max(0, Math.floor((endMs - Date.now()) / 1000));
+        const h = String(Math.floor(diff / 3600)).padStart(2, "0");
+        const m = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
+        const s = String(diff % 60).padStart(2, "0");
+        el.textContent = `${h}:${m}:${s}`;
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function recordVisit() {
+      let data = loadJson(STORAGE_KEY_VISITS, null);
+      if (!data || typeof data !== "object") {
+        data = { total: 0, byDay: {}, uniques: 0, lastVisit: "" };
+      }
+      if (!data.byDay || typeof data.byDay !== "object") data.byDay = {};
+
+      const today = getTodayKey();
+      data.total = (Number(data.total) || 0) + 1;
+      data.byDay[today] = (Number(data.byDay[today]) || 0) + 1;
+
+      try {
+        if (!localStorage.getItem(STORAGE_KEY_VISITOR_ID)) {
+          localStorage.setItem(STORAGE_KEY_VISITOR_ID, `v_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`);
+          data.uniques = (Number(data.uniques) || 0) + 1;
+        }
+      } catch (e) {}
+
+      data.lastVisit = new Date().toLocaleString("fr-FR");
+      saveJson(STORAGE_KEY_VISITS, data);
+      return data;
+    }
+
+    function renderVisitStats() {
+      const data = loadJson(STORAGE_KEY_VISITS, { total: 0, byDay: {}, uniques: 0, lastVisit: "" }) || { total: 0, byDay: {}, uniques: 0, lastVisit: "" };
+      const today = getTodayKey();
+      const totalEl = document.getElementById("statTotalVisits");
+      const todayEl = document.getElementById("statTodayVisits");
+      const uniqueEl = document.getElementById("statUniqueVisits");
+      const lastEl = document.getElementById("statLastVisit");
+      if (totalEl) totalEl.textContent = String(data.total || 0);
+      if (todayEl) todayEl.textContent = String((data.byDay && data.byDay[today]) || 0);
+      if (uniqueEl) uniqueEl.textContent = String(data.uniques || 0);
+      if (lastEl) lastEl.textContent = `Dernière visite : ${data.lastVisit || "—"}`;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      recordVisit();
+      renderVisitStats();
+      applyStudioVisibility();
+      applyBindings();
+      renderAllVisuals();
+      renderPacksAndState();
+      renderReviews();
+      updateStarPicker(0);
+      renderFaq();
+      renderCatalog();
+      renderCart();
+      buildImageUploadInputs();
+      init24hCountdown();
+      applyDemoVideo();
+
+      try {
+        const idbData = await idbGetAll();
+        Object.keys(idbData).forEach((k) => { if (k !== VIDEO_IDB_KEY && isValidImg(idbData[k])) customImages[k] = idbData[k]; });
+        if (idbData[VIDEO_IDB_KEY] instanceof Blob) { localVideoObjectUrl = URL.createObjectURL(idbData[VIDEO_IDB_KEY]); applyDemoVideo(); }
+        renderAllVisuals(); renderCatalog(); renderCart();
+      } catch (e) {}
+
+      document.getElementById("toggleSunlightBtn").addEventListener("click", () => {
+        document.body.classList.toggle("sunlight-mode");
+        showToast(document.body.classList.contains("sunlight-mode") ? "Mode plein soleil activé." : "Mode standard activé.");
+      });
+      document.getElementById("brandLogoBtn").addEventListener("click", () => switchView("product"));
+      document.querySelectorAll(".nav-link").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.nav)));
+
+      document.querySelectorAll("[data-lightbox-idx]").forEach((b) => b.addEventListener("click", () => openLightbox(Number(b.dataset.lightboxIdx))));
+      document.getElementById("lbCloseBtn").addEventListener("click", () => toggle("lightboxModal", false));
+      document.getElementById("lbPrevBtn").addEventListener("click", () => openLightbox(activeLightboxIdx - 1));
+      document.getElementById("lbNextBtn").addEventListener("click", () => openLightbox(activeLightboxIdx + 1));
+
+      const video = document.getElementById("demoVideoPlayer");
+      document.getElementById("videoReplayBtn").addEventListener("click", () => { if (!video.src) return showToast("Ajoutez une vidéo dans Personnaliser."); video.currentTime = 0; video.play().catch(() => {}); });
+      document.getElementById("videoTogglePlayBtn").addEventListener("click", (e) => { if (!video.src) return showToast("Ajoutez une vidéo dans Personnaliser."); if (video.paused) { video.play().catch(() => {}); e.target.textContent = "Pause"; } else { video.pause(); e.target.textContent = "Lecture"; } });
+
+      document.getElementById("codForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const pk = getPack(selectedPackId);
+        cartItems = [{ ...pk, qty: 1 }]; hasOrdered = true; renderCart();
+        const name = document.getElementById("codName").value.trim();
+        const phone = document.getElementById("codPhone").value.trim();
+        const dist = document.getElementById("codDistrict").value.trim();
+        lastOrderMessage = `Commande ${cfg.brandName}\n• Pack : ${pk.label} (${fmtCFA(pk.price, true)})\n• Nom : ${name}\n• Tél : ${phone}\n• Quartier : ${dist} (${cfg.cityName})`;
+        document.getElementById("orderSummaryText").textContent = lastOrderMessage;
+        document.getElementById("orderWaLink").href = buildWaUrl(lastOrderMessage);
+        toggle("orderModal", true);
+      });
+      document.getElementById("orderWaBtn").addEventListener("click", () => {
+        const pk = getPack(selectedPackId);
+        window.open(buildWaUrl(`Bonjour ${cfg.brandName}, je veux commander le pack ${pk.label} (${fmtCFA(pk.price, true)}) à ${cfg.cityName}.`), "_blank", "noopener,noreferrer");
+      });
+      document.getElementById("copyOrderBtn").addEventListener("click", () => {
+        const ta = document.createElement("textarea"); ta.value = lastOrderMessage; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+        showToast("Récapitulatif copié.");
+      });
+      document.getElementById("closeOrderModalBtn").addEventListener("click", () => toggle("orderModal", false));
+
+      document.querySelectorAll("#starPicker .star-btn").forEach((b) => {
+        b.addEventListener("mouseenter", () => updateStarPicker(Number(b.dataset.star)));
+        b.addEventListener("mouseleave", () => updateStarPicker(0));
+        b.addEventListener("click", () => { selectedStar = Number(b.dataset.star); updateStarPicker(0); });
+      });
+      document.getElementById("reviewForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!selectedStar) return showToast("Choisissez une note.");
+        reviews.unshift({ name: document.getElementById("revName").value.trim(), rating: selectedStar, text: document.getElementById("revText").value.trim() });
+        saveJson(STORAGE_KEY_REVIEWS, reviews); renderReviews(); e.target.reset(); selectedStar = 0; updateStarPicker(0);
+        showToast("Avis publié.");
+      });
+
+      ["chkInStock", "chkOutStock", "inpMaxPrice", "sortSelect"].forEach((id) => document.getElementById(id).addEventListener("input", renderCatalog));
+
+      document.getElementById("openCartBtn").addEventListener("click", () => { renderCart(); toggle("cartDrawer", true); });
+      document.getElementById("closeCartBtn").addEventListener("click", () => toggle("cartDrawer", false));
+      document.getElementById("cartAddSelectedBtn").addEventListener("click", () => { cartItems = [{ ...getPack(selectedPackId), qty: 1 }]; renderCart(); showToast("Pack ajouté."); });
+      document.getElementById("cartGoCheckoutBtn").addEventListener("click", () => { toggle("cartDrawer", false); switchView("product"); document.getElementById("commande").scrollIntoView({ behavior: "smooth" }); });
+
+      const wireModal = (openId, closeId, modalId) => {
+        document.getElementById(openId).addEventListener("click", () => toggle(modalId, true));
+        document.getElementById(closeId).addEventListener("click", () => toggle(modalId, false));
+      };
+      wireModal("openSearchBtn", "closeSearchBtn", "searchModal");
+      wireModal("openLoginBtn", "closeLoginBtn", "loginModal");
+      wireModal("openContactBtn", "closeContactBtn", "contactModal");
+      wireModal("openPrivacyBtn", "closePrivacyBtn", "privacyModal");
+      wireModal("openErrorDemoBtn", "errorHomeBtn", "errorModal");
+      document.getElementById("errorHomeBtn").addEventListener("click", () => { toggle("errorModal", false); switchView("product"); });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        document.getElementById("searchResults").textContent = !q ? "" : (cfg.productTitle.toLowerCase().includes(q) ? cfg.productTitle : "Aucun résultat.");
+      });
+      document.getElementById("loginForm").addEventListener("submit", (e) => { e.preventDefault(); toggle("loginModal", false); showToast("Connexion enregistrée."); });
+      document.getElementById("contactForm").addEventListener("submit", (e) => { e.preventDefault(); toggle("contactModal", false); e.target.reset(); showToast("Message envoyé."); });
+
+      document.getElementById("openAiBtn").addEventListener("click", () => toggle("aiDrawer", document.getElementById("aiDrawer").classList.contains("hidden")));
+      document.getElementById("closeAiBtn").addEventListener("click", () => toggle("aiDrawer", false));
+      const aiMsgs = document.getElementById("aiMessages");
+      const addMsg = (who, txt) => {
+        const d = document.createElement("div");
+        d.className = who === "user"
+          ? "ml-auto bg-[#8B0D5E] text-white px-3 py-2 rounded-xl max-w-[85%] whitespace-pre-line"
+          : "mr-auto bg-white border border-[#EAE7E1] px-3 py-2 rounded-xl max-w-[90%] whitespace-pre-line leading-relaxed";
+        d.textContent = txt;
+        aiMsgs.appendChild(d);
+        aiMsgs.scrollTop = aiMsgs.scrollHeight;
+      };
+      const getAiReply = (raw) => {
+        const q = String(raw || "").toLowerCase().trim();
+        const extra = (cfg.aiExtraInfo || "").trim();
+        if (/^(bonjour|bonsoir|salut|cc|coucou|hello|hi|salam|yo)\b/.test(q)) {
+          return `Salut ! 😊 Quelles infos voulez-vous savoir à propos du produit (${cfg.productTitle}) ?\n\nVous pouvez cliquer sur un bouton ci-dessous ou poser votre question (prix, livraison, installation, avis...).`;
+        }
+        if (/prix|cout|coût|tarif|combien|pack|promo|réduction|reduction/.test(q)) {
+          return `💰 Prix & Packs ${cfg.brandName} :\n• 1 unité : ${fmtCFA(cfg.packs[0].price, false)} (au lieu de ${fmtCFA(cfg.regularPrice, false)})\n• 2 unités : ${fmtCFA(cfg.packs[1].price, false)} (${cfg.packs[1].save} — Populaire)\n• 3 unités : ${fmtCFA(cfg.packs[2].price, false)} (${cfg.packs[2].save})\n\nLivraison gratuite à ${cfg.cityName}, paiement à la réception.`;
+        }
+        if (/livraison|livrer|délai|delai|paiement|payer|ville|abidjan|yamoussoukro/.test(q)) {
+          return `🚚 Livraison & Paiement :\n• Livraison gratuite à ${cfg.cityName} (24h–48h).\n• Vous ne payez qu’à la réception.\n• Commande confirmée par téléphone.`;
+        }
+        if (/comment ça marche|comment ca marche|fonctionne|câble|cable|thermosensible|automatique/.test(q)) {
+          return `🔥 Fonctionnement en 3 étapes :\n01. Installer près de la zone à protéger.\n02. Le câble thermosensible détecte une forte montée en température.\n03. Déclenchement automatique de l’extinction.`;
+        }
+        if (/où installer|ou installer|installer|installation|place|compteur|extincteur/.test(q)) {
+          return `🛠️ Installation :\nCompact et discret, il s’installe près d’un tableau électrique, compteur, groupe électrogène ou équipement sensible.\nPour une intervention électrique, faites appel à une personne qualifiée.\nC’est une protection supplémentaire (ne remplace pas un extincteur).`;
+        }
+        if (/avis|client|retour|note|fiable|confiance/.test(q)) {
+          return `⭐ Premiers retours clients (5.0 / 5) :\n• K. Konan : « Petit et discret, près de mon compteur. »\n• L. Kouassi : « Fonctionne automatiquement, ça rassure. »\n• A. Yao : « Conforme à la vidéo, livraison rapide. »\n• M. N'Guessan : « Intéressant pour la sécurité de la maison. »`;
+        }
+        if (/commander|acheter|commande|whatsapp|numéro|numero|contact/.test(q)) {
+          return `🛒 Pour commander :\nRemplissez le formulaire (Nom, Numéro, Quartier) sur la page, ou écrivez-nous sur WhatsApp au ${fmtWa(cfg.whatsapp)}.`;
+        }
+        if (/merci|top|super|ok|d'accord|parfait/.test(q)) {
+          return `Avec plaisir ! 😊 Si vous avez une autre question ou souhaitez commander à ${cfg.cityName}, je suis là.`;
+        }
+        return extra
+          ? `Voici les informations utiles :\n\n${extra}\n\nWhatsApp : ${fmtWa(cfg.whatsapp)}.`
+          : `Livraison gratuite à ${cfg.cityName} (24h–48h), paiement à la livraison. WhatsApp : ${fmtWa(cfg.whatsapp)}.`;
+      };
+      const sendAiQuestion = (q) => {
+        if (!q) return;
+        addMsg("user", q);
+        addMsg("bot", getAiReply(q));
+      };
+      addMsg("bot", `Salut ! 😊 Quelles infos voulez-vous savoir à propos de notre dispositif incendie ?`);
+      document.querySelectorAll("#aiQuickReplies [data-ai-q]").forEach((btn) => {
+        btn.addEventListener("click", () => sendAiQuestion(btn.dataset.aiQ));
+      });
+      document.getElementById("aiForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("aiInput");
+        const q = inp.value.trim();
+        if (!q) return;
+        inp.value = "";
+        sendAiQuestion(q);
+      });
+
+      document.getElementById("openCustomizerBtn").addEventListener("click", () => {
+        document.getElementById("cfgSoldOut").checked = !!cfg.soldOut;
+        document.getElementById("cfgBrand").value = cfg.brandName;
+        document.getElementById("cfgCity").value = cfg.cityName;
+        document.getElementById("cfgWhatsapp").value = cfg.whatsapp;
+        document.getElementById("cfgDemoVideoUrl").value = cfg.demoVideoUrl || "";
+        document.getElementById("cfgAiExtraInfo").value = cfg.aiExtraInfo || "";
+        renderVisitStats();
+        applyWallPanelRotation();
+        toggle("customizerDrawer", true);
+      });
+      document.getElementById("resetVisitsBtn").addEventListener("click", () => {
+        const empty = { total: 0, byDay: {}, uniques: 0, lastVisit: "" };
+        saveJson(STORAGE_KEY_VISITS, empty);
+        try { localStorage.removeItem(STORAGE_KEY_VISITOR_ID); } catch (e) {}
+        renderVisitStats();
+        showToast("Compteur de visites réinitialisé.");
+      });
+      document.getElementById("closeCustomizerBtn").addEventListener("click", () => toggle("customizerDrawer", false));
+      document.getElementById("finalizeCustomizerBtn").addEventListener("click", () => { setStudioLocked(true); showToast("Personnalisation terminée : bouton masqué pour les clients."); });
+      const compressImgDataUrl = (src, maxDim = 800, quality = 0.72) => new Promise((resolve) => {
+        if (!src || typeof src !== "string" || !src.startsWith("data:image/")) return resolve(src);
+        let done = false;
+        const finish = (val) => { if (!done) { done = true; clearTimeout(timer); resolve(val); } };
+        const timer = setTimeout(() => finish(src), 3500);
+        try {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const w = img.naturalWidth || img.width || maxDim;
+              const h = img.naturalHeight || img.height || maxDim;
+              const scale = Math.min(1, maxDim / Math.max(w, h));
+              const cw = Math.max(1, Math.round(w * scale));
+              const ch = Math.max(1, Math.round(h * scale));
+              const canvas = document.createElement("canvas");
+              canvas.width = cw;
+              canvas.height = ch;
+              const ctx = canvas.getContext("2d");
+              if (!ctx) return finish(src);
+              ctx.drawImage(img, 0, 0, cw, ch);
+              finish(canvas.toDataURL("image/jpeg", quality));
+            } catch (e) { finish(src); }
+          };
+          img.onerror = () => finish(src);
+          img.src = src;
+        } catch (e) { finish(src); }
+      });
+      const blobToDataUrl = (blob) => new Promise((resolve) => {
+        if (!blob) return resolve("");
+        try {
+          const reader = new FileReader();
+          reader.onload = () => resolve(typeof reader.result === "string" ? reader.result : "");
+          reader.onerror = () => resolve("");
+          reader.readAsDataURL(blob);
+        } catch (e) { resolve(""); }
+      });
+      document.getElementById("exportSingleHtmlBtn").addEventListener("click", async () => {
+        try {
+          showToast("Compression des images et préparation de la vidéo...");
+          const compressedImgs = {};
+          const keys = Object.keys(customImages || {});
+          for (let i = 0; i < keys.length; i++) {
+            const k = keys[i];
+            if (customImages[k]) compressedImgs[k] = await compressImgDataUrl(customImages[k]);
+          }
+          // Tenter d'intégrer la vidéo locale stockée dans IndexedDB directement en base64
+          let bakedVideoUrl = cfg.demoVideoUrl || "";
+          try {
+            const idbData = await idbGetAll();
+            if (idbData && idbData[VIDEO_IDB_KEY] instanceof Blob) {
+              const videoDataUrl = await blobToDataUrl(idbData[VIDEO_IDB_KEY]);
+              if (videoDataUrl) bakedVideoUrl = videoDataUrl;
+            }
+          } catch (e) {}
+          // Cloner le DOM et vider les images base64 déjà rendues pour éviter les doublons
+          const clone = document.documentElement.cloneNode(true);
+          clone.querySelectorAll(".slot-media, #catalogGrid, #cartBody, #lbContent").forEach((el) => { el.innerHTML = ""; });
+          clone.querySelectorAll("img[src^='data:image/']").forEach((img) => img.remove());
+          const cloneToast = clone.querySelector("#toast");
+          if (cloneToast) cloneToast.classList.add("hidden");
+          let html = "<!DOCTYPE html>\n" + clone.outerHTML;
+          const bakedCfg = JSON.stringify({ ...cfg, demoVideoUrl: bakedVideoUrl });
+          const bakedImgs = JSON.stringify(compressedImgs);
+          html = html.replace(/let cfg = [\s\S]*?;\s*\n\s*let customImages =/, `let cfg = ${bakedCfg};\n    let customImages =`);
+          html = html.replace(/let customImages = [\s\S]*?;\s*\n\s*let reviews =/, `let customImages = ${bakedImgs};\n    let reviews =`);
+          const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+          const mb = (blob.size / (1024 * 1024)).toFixed(2);
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "index.html";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast(`index.html exporté (${mb} Mo) — prêt pour GitHub !`);
+        } catch (err) {
+          showToast("Impossible d'exporter le fichier HTML.");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.altKey && e.key.toLowerCase() === "p") { e.preventDefault(); setStudioLocked(false); toggle("customizerDrawer", true); showToast("Mode personnalisation réactivé."); }
+      });
+
+      document.getElementById("cfgSoldOut").addEventListener("change", (e) => { cfg.soldOut = e.target.checked; saveJson(STORAGE_KEY_CFG, cfg); renderPacksAndState(); renderCatalog(); });
+      document.getElementById("cfgBrand").addEventListener("input", (e) => { cfg.brandName = e.target.value || "IvoireShop"; saveJson(STORAGE_KEY_CFG, cfg); applyBindings(); });
+      document.getElementById("cfgCity").addEventListener("input", (e) => { cfg.cityName = e.target.value || "Yamoussoukro"; saveJson(STORAGE_KEY_CFG, cfg); applyBindings(); });
+      document.getElementById("cfgWhatsapp").addEventListener("input", (e) => { cfg.whatsapp = cleanWa(e.target.value); saveJson(STORAGE_KEY_CFG, cfg); applyBindings(); });
+      document.getElementById("cfgDemoVideoUrl").addEventListener("input", (e) => { cfg.demoVideoUrl = e.target.value.trim(); saveJson(STORAGE_KEY_CFG, cfg); applyDemoVideo(); });
+      document.getElementById("cfgAiExtraInfo").addEventListener("input", (e) => { cfg.aiExtraInfo = e.target.value; saveJson(STORAGE_KEY_CFG, cfg); });
+      document.getElementById("cfgDemoVideoFile").addEventListener("change", async (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        if (localVideoObjectUrl) URL.revokeObjectURL(localVideoObjectUrl);
+        localVideoObjectUrl = URL.createObjectURL(f); cfg.demoVideoUrl = ""; saveJson(STORAGE_KEY_CFG, cfg); applyDemoVideo();
+        try { await idbSet(VIDEO_IDB_KEY, f); } catch (err) {}
+        showToast("Vidéo locale chargée.");
+      });
+      document.getElementById("removeDemoVideoBtn").addEventListener("click", () => {
+        if (localVideoObjectUrl) { URL.revokeObjectURL(localVideoObjectUrl); localVideoObjectUrl = ""; }
+        cfg.demoVideoUrl = ""; document.getElementById("cfgDemoVideoUrl").value = ""; saveJson(STORAGE_KEY_CFG, cfg); applyDemoVideo();
+      });
+      document.querySelectorAll(".rot-btn").forEach((b) => b.addEventListener("click", () => { cfg.wallPanelRotation = Number(b.dataset.rot); saveJson(STORAGE_KEY_CFG, cfg); applyWallPanelRotation(); }));
+      document.getElementById("resetAllImgsBtn").addEventListener("click", () => { customImages = {}; saveJson(STORAGE_KEY_IMGS, {}); renderAllVisuals(); renderCatalog(); renderCart(); showToast("Illustrations réinitialisées."); });
+    });
+  </script>
+</body>
+</html>
